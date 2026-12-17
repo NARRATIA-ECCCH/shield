@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+
+# local testing
+*.out
+*.job
+test_client.py
+*.jpg
+*.jpeg
+*.png
