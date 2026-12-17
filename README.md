@@ -91,10 +91,14 @@ Create a `.env` file in the repository root (it is git-ignored):
 
 ```
 MODEL_ID=nvidia/Nemotron-3.5-Content-Safety
+DTYPE=bfloat16
 HF_TOKEN=hf_...
 ```
 
 - `MODEL_ID`: Hugging Face model id or local path of the weights.
+- `DTYPE`: torch dtype of the weights (`bfloat16`, `float16` or `float32`). Use `float16` or `float32` on GPUs
+  without bfloat16 support (pre-Ampere).
+  This model is based on Gemma 3, which can produce NaN in `float16`: prefer `float32`.
 - `HF_TOKEN`: optional (the model is not gated); avoids anonymous download limits.
 
 ## Run with Docker
@@ -112,7 +116,11 @@ docker run --gpus all -p 8000:8000 --env-file .env \
   narratia-shield
 ```
 
-The weights (~9 GB) are downloaded on first start into the mounted Hugging Face cache and reused afterwards.
+- The weights (~9 GB) are downloaded on first start into the mounted Hugging Face cache and reused afterwards.
+- With more than one GPU visible to the container, the model is split across them. Select the GPUs with
+  `--gpus '"device=0,1"'` instead of `--gpus all`.
+- GPUs older than Volta (e.g. Pascal, GTX 10xx) are not supported by the default CUDA 12.8 image: build with
+  `docker build --build-arg BASE_IMAGE=pytorch/pytorch:2.8.0-cuda12.6-cudnn9-runtime -t <image> .`
 
 ## Limitations
 

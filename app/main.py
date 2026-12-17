@@ -7,9 +7,10 @@ from PIL import Image
 from transformers import AutoProcessor, Gemma3ForConditionalGeneration
 
 MODEL_ID = os.environ.get("MODEL_ID", "nvidia/Nemotron-3.5-Content-Safety")
+DTYPE = os.environ.get("DTYPE", "bfloat16")
 
 processor = AutoProcessor.from_pretrained(MODEL_ID)
-model = Gemma3ForConditionalGeneration.from_pretrained(MODEL_ID, dtype=torch.bfloat16).to("cuda").eval()
+model = Gemma3ForConditionalGeneration.from_pretrained(MODEL_ID, dtype=getattr(torch, DTYPE), device_map="auto").eval()
 
 app = FastAPI()
 
