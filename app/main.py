@@ -12,7 +12,7 @@ DTYPE = os.environ.get("DTYPE", "bfloat16")
 processor = AutoProcessor.from_pretrained(MODEL_ID)
 model = Gemma3ForConditionalGeneration.from_pretrained(MODEL_ID, dtype=getattr(torch, DTYPE), device_map="auto").eval()
 
-app = FastAPI()
+app = FastAPI(title="Narratia Shield")
 
 
 @app.post("/classify")
