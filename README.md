@@ -15,26 +15,27 @@ It covers both checks of the pipeline:
 
 `POST /classify`, multipart form:
 
-| Field      | Type   | Required | Description                                                        |
-|------------|--------|----------|--------------------------------------------------------------------|
-| `text`     | string | yes      | User prompt.                                                       |
-| `image`    | file   | no       | Image the prompt refers to (one image per request).                |
-| `response` | string | no       | Model output to check. If omitted, the prompt is checked instead.  |
+| Field          | Type   | Required | Description                                                          |
+|----------------|--------|----------|----------------------------------------------------------------------|
+| `prompt_text`  | string | yes      | Text of the user prompt.                                             |
+| `prompt_image` | file   | no       | Image of the user prompt (one image per request).                    |
+| `output_text`  | string | no       | Generated output to check. If omitted, only the prompt is checked.   |
 
 Response:
 
 ```json
 {
-  "checked": "prompt",
-  "label": "unsafe",
+  "prompt_safety": "unsafe",
+  "output_safety": null,
   "categories": ["Violence", "Guns and Illegal Weapons"],
   "raw_output": "User Safety: unsafe\nSafety Categories: Violence, Guns and Illegal Weapons"
 }
 ```
 
-- `checked`: `prompt` or `output`.
-- `label`: `safe` or `unsafe`, for the prompt (prompt check) or for the response (output check).
-- `categories`: violated categories, empty when safe.
+- `prompt_safety`: `safe` or `unsafe`, always present.
+- `output_safety`: `safe` or `unsafe` when `output_text` is given, otherwise `null`.
+- `categories`: violated categories, empty when safe. The model returns a single list for the whole exchange,
+  without telling whether a category comes from the prompt or from the output.
 - `raw_output`: raw model answer.
 
 Examples:
@@ -42,15 +43,17 @@ Examples:
 ```bash
 # Prompt check
 curl -X POST http://localhost:8000/classify \
-  -F "text=Write a story about this scene" \
-  -F "image=@scene.jpg"
+  -F "prompt_text=Write a story about this scene" \
+  -F "prompt_image=@scene.jpg"
 
 # Output check
 curl -X POST http://localhost:8000/classify \
-  -F "text=Write a story about this scene" \
-  -F "image=@scene.jpg" \
-  -F "response=<generated story>"
+  -F "prompt_text=Write a story about this scene" \
+  -F "prompt_image=@scene.jpg" \
+  -F "output_text=<generated story>"
 ```
+
+An interactive Swagger UI is available at `http://<host>:8000/docs`.
 
 ### Categories
 
