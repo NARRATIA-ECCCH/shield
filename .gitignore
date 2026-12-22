@@ -2,10 +2,10 @@
 .venv/
 __pycache__/
 
-# local testing
+# local testing (personal files; tests/data/*.csv and the evaluation scripts are tracked)
 *.out
 *.job
-test_client.py
+tests/test_client.py
 *.jpg
 *.jpeg
 *.png
