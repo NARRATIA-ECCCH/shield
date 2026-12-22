@@ -1,14 +1,14 @@
 # Shield
 
-Safety microservice for the Narratia visual storytelling pipeline. It evaluates a user prompt and its image
+Safety microservice for the Narratia narrator pipeline. It evaluates a user prompt and its image
 **jointly** with [Nemotron 3.5 Content Safety](https://huggingface.co/nvidia/Nemotron-3.5-Content-Safety)
 (4B, based on Gemma 3 4B) and classifies the request as `safe` or `unsafe`, returning the violated categories
 when unsafe.
 
 It covers both checks of the pipeline:
 
-1. **Prompt check**: the user request (text + image) is evaluated before calling the storytelling model.
-   If it is unsafe, the storytelling model is not called.
+1. **Prompt check**: the user request (text + image) is evaluated before calling the narrator model.
+   If it is unsafe, the narrator model is not called.
 2. **Output check**: the generated story is evaluated after generation, using the user request and image as context.
 
 ## API
