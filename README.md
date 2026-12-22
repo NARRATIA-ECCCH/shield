@@ -55,6 +55,15 @@ curl -X POST http://localhost:8000/classify \
 
 An interactive Swagger UI is available at `http://<host>:8000/docs`.
 
+### Status codes
+
+| Code  | Meaning                                                                                              |
+|-------|------------------------------------------------------------------------------------------------------|
+| `200` | Request classified. If the model gives no valid answer, `user_safety`/`narrator_safety` are `null` and `raw_output` shows what it returned. |
+| `400` | Empty request: none of `user_text`, `user_image`, `narrator_text` is given.                          |
+| `422` | Invalid field, e.g. a text value sent in `user_image` instead of a file. `detail` names the field.  |
+| `500` | Internal error, e.g. the image file cannot be read or the GPU runs out of memory. See the container logs. |
+
 ### Categories
 
 Default taxonomy of the model (Aegis 2.0), with names as returned in `categories`:
