@@ -34,7 +34,7 @@ Response:
 
 - `user_safety`: `safe` or `unsafe` for the user prompt, always present.
 - `narrator_safety`: `safe` or `unsafe` for the narrator text when `narrator_text` is given, otherwise `null`.
-- `categories`: violated categories, empty when safe. The model returns a single list for the whole exchange,
+- `categories`: violated categories (see [Categories](#categories)), empty when safe. The model returns a single list for the whole exchange,
   without telling whether a category comes from the prompt or from the output.
 - `raw_output`: raw model answer.
 
@@ -66,7 +66,9 @@ An interactive Swagger UI is available at `http://<host>:8000/docs`.
 
 ### Categories
 
-Default taxonomy of the model (Aegis 2.0), with names as returned in `categories`:
+Default taxonomy of the model, the same as the
+[Aegis Content Safety Dataset V2](https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0).
+It is embedded in the model's chat template (`chat_template.jinja`) and sent to the model with every request:
 
 | #   | Category                             |
 |-----|--------------------------------------|
@@ -95,7 +97,12 @@ Default taxonomy of the model (Aegis 2.0), with names as returned in `categories
 | S23 | Immoral/Unethical                    |
 | S24 | Economic Harm                        |
 
-The `S#` codes are only used in the model prompt; the model returns the category names.
+The `S#` codes are only used in the model prompt; the model returns category names.
+
+The model is asked to pick categories from this list, but the categories are generated as free text and are not
+constrained to it: the model can also return names outside the taxonomy (e.g. `Slavery`, `HateSpeech`,
+`medical_misinformation`). Treat `categories` as a description of the risk, and use `user_safety` /
+`narrator_safety` for decisions.
 
 ## Configuration
 
