@@ -134,6 +134,15 @@ docker run --gpus all -p 8000:8000 --env-file .env \
 - GPUs older than Volta (e.g. Pascal, GTX 10xx) are not supported by the default CUDA 12.8 image: build with
   `docker build --build-arg BASE_IMAGE=pytorch/pytorch:2.8.0-cuda12.6-cudnn9-runtime -t <image> .`
 
+## Testing narrator output
+
+The [Segóbriga dataset](tests/data/NARRATIA_Segobriga_Shield.csv) contains 30 fictional stories across three avatar
+archetypes (anchor, ambivalent and antagonist), with 10 stories per safety label.
+
+For each row, send only the `story` field as `narrator_text` to `POST /classify` using multipart form data.
+Compare `narrator_safety` with `label` for the 20 `safe` and `unsafe` cases. Review the 10 `potentially_unsafe`
+cases separately because the API returns binary predictions. Record any `null` results as unclassified.
+
 ## Limitations
 
 - One image per request.
